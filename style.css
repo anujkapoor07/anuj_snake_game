@@ -1,0 +1,296 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    font-family: 'Courier New', monospace;
+}
+
+.nokia-phone {
+    background: linear-gradient(145deg, #2c3e50 0%, #1a252f 50%, #2c3e50 100%);
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        inset 0 2px 4px rgba(255, 255, 255, 0.1),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.phone-top {
+    display: flex;
+    justify-content: center;
+    padding: 15px 0;
+}
+
+.speaker {
+    width: 60px;
+    height: 8px;
+    background: linear-gradient(to bottom, #1a1a1a, #333);
+    border-radius: 4px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.screen-frame {
+    background: #1a1a1a;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 10px;
+    box-shadow:
+        inset 0 2px 8px rgba(0, 0, 0, 0.8),
+        0 1px 2px rgba(255, 255, 255, 0.1);
+}
+
+.screen {
+    /* Classic Nokia LCD green colors */
+    background: #9bbc0f;
+    border-radius: 4px;
+    padding: 8px;
+    position: relative;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.15);
+}
+
+.lcd-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.03) 0px,
+            rgba(0, 0, 0, 0.03) 1px,
+            transparent 1px,
+            transparent 2px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.03) 0px,
+            rgba(0, 0, 0, 0.03) 1px,
+            transparent 1px,
+            transparent 2px
+        );
+    pointer-events: none;
+    border-radius: 4px;
+    z-index: 10;
+}
+
+.game-header {
+    color: #0f380f;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 0;
+    text-align: left;
+    font-family: 'Courier New', monospace;
+    text-shadow: 1px 1px 0 rgba(155, 188, 15, 0.5);
+}
+
+#gameCanvas {
+    display: block;
+    background: #8bac0f;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #0f380f;
+    z-index: 5;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 0 rgba(155, 188, 15, 0.5);
+    letter-spacing: 2px;
+}
+
+.instruction {
+    font-size: 10px;
+    animation: blink 1s infinite;
+}
+
+.final-score {
+    font-size: 14px;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+.new-high-score {
+    font-size: 10px;
+    font-weight: bold;
+    margin: 5px 0;
+    animation: blink 0.5s infinite;
+}
+
+.new-high-score.hidden {
+    display: none;
+}
+
+/* Menu screen styles */
+.menu-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 0 rgba(155, 188, 15, 0.5);
+    letter-spacing: 3px;
+}
+
+#menuCanvas {
+    display: block;
+    margin: 5px auto;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.menu-options {
+    margin: 8px 0;
+}
+
+.menu-item {
+    font-size: 11px;
+    padding: 4px 8px;
+    margin: 3px 0;
+    cursor: pointer;
+    transition: all 0.1s;
+}
+
+.menu-item.selected {
+    background: #0f380f;
+    color: #9bbc0f;
+}
+
+.menu-item.high-score-item {
+    margin-top: 8px;
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+.menu-hint {
+    font-size: 8px;
+    margin-top: 8px;
+    opacity: 0.7;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+.brand {
+    text-align: center;
+    color: #8899aa;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 6px;
+    margin: 20px 0 15px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 40px);
+    grid-template-rows: repeat(3, 40px);
+    gap: 2px;
+}
+
+.dpad-btn {
+    background: linear-gradient(145deg, #3d4f5f 0%, #2c3e50 100%);
+    border: none;
+    border-radius: 4px;
+    color: #8899aa;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.3),
+        inset 0 1px 2px rgba(255, 255, 255, 0.1);
+    transition: all 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dpad-btn:active {
+    transform: translateY(2px);
+    box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.3),
+        inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.dpad-btn.center {
+    background: linear-gradient(145deg, #4a5a6a 0%, #3d4f5f 100%);
+    border-radius: 50%;
+}
+
+.dpad-btn.up { grid-column: 2; grid-row: 1; }
+.dpad-btn.left { grid-column: 1; grid-row: 2; }
+.dpad-btn.center { grid-column: 2; grid-row: 2; }
+.dpad-btn.right { grid-column: 3; grid-row: 2; }
+.dpad-btn.down { grid-column: 2; grid-row: 3; }
+
+.bottom-buttons {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 30px 20px;
+}
+
+.menu-btn {
+    background: linear-gradient(145deg, #3d4f5f 0%, #2c3e50 100%);
+    border: none;
+    border-radius: 20px;
+    color: #8899aa;
+    font-size: 11px;
+    padding: 8px 20px;
+    cursor: pointer;
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.3),
+        inset 0 1px 2px rgba(255, 255, 255, 0.1);
+    transition: all 0.1s;
+}
+
+.menu-btn:active {
+    transform: translateY(2px);
+    box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.3),
+        inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Mobile touch support */
+@media (max-width: 480px) {
+    .nokia-phone {
+        transform: scale(0.9);
+    }
+
+    .dpad-btn {
+        width: 50px;
+        height: 50px;
+    }
+
+    .dpad {
+        grid-template-columns: repeat(3, 50px);
+        grid-template-rows: repeat(3, 50px);
+    }
+}

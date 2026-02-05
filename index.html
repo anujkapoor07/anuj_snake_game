@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anuj Snake - Nokia 3310</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="nokia-phone">
+        <div class="phone-top">
+            <div class="speaker"></div>
+        </div>
+        <div class="screen-frame">
+            <div class="screen">
+                <div class="lcd-overlay"></div>
+                <div class="game-header">
+                    <span class="score-label">Score:</span>
+                    <span id="score">0</span>
+                </div>
+                <canvas id="gameCanvas" width="168" height="144"></canvas>
+                <div id="menu-screen" class="overlay">
+                    <div class="menu-title">ANUJ SNAKE</div>
+                    <canvas id="menuCanvas" width="168" height="50"></canvas>
+                    <div class="menu-options">
+                        <div class="menu-item selected" data-action="start">Start Game</div>
+                        <div class="menu-item" data-action="difficulty">Level: <span id="difficulty-display">5</span></div>
+                        <div class="menu-item high-score-item">Best: <span id="high-score">0</span></div>
+                    </div>
+                    <div class="menu-hint">UP/DOWN to select, SPACE to confirm</div>
+                </div>
+                <div id="game-over" class="overlay hidden">
+                    <div class="title">GAME OVER</div>
+                    <div class="final-score">Score: <span id="final-score">0</span></div>
+                    <div class="new-high-score hidden" id="new-high-score">NEW RECORD!</div>
+                    <div class="instruction">Press SPACE for menu</div>
+                </div>
+            </div>
+        </div>
+        <div class="brand">NOKIA</div>
+        <div class="controls">
+            <div class="dpad">
+                <button class="dpad-btn up" data-dir="up">▲</button>
+                <button class="dpad-btn left" data-dir="left">◄</button>
+                <button class="dpad-btn center"></button>
+                <button class="dpad-btn right" data-dir="right">►</button>
+                <button class="dpad-btn down" data-dir="down">▼</button>
+            </div>
+        </div>
+        <div class="bottom-buttons">
+            <button class="menu-btn">Menu</button>
+            <button class="menu-btn" id="start-btn">Start</button>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
